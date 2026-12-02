@@ -16,14 +16,14 @@ export const projects: Project[] = [
       "This site — built with Next.js App Router, Tailwind CSS, and a markdown-powered blog with tag filtering.",
     tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     category: "personal",
-    github: "https://github.com/kaiwei/personal-website",
+    github: "https://github.com/kwei-zhang/ZJN",
   },
   {
     title: "LeaseLens",
     description:
       "An AI lease analysis tool that uses RAG and citation-grounded reasoning to review residential lease clauses and flag potential tenant-law issues.",
     tech: ["Next.js", "TypeScript", "RAG", "SQLite"],
-    category: "personal",
+    category: "course",
     github: "https://github.com/zane-wan/LeaseLens",
     demo: "https://leaselens.website/",
   },
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     description:
       "An ESP32-based heart rate monitoring system that samples ECG/PPG sensor data, detects heartbeat peaks, calculates BPM, and streams timestamped readings to Firebase Realtime Database.",
     tech: ["ESP32", "Arduino", "Firebase", "WiFi", "NTP"],
-    category: "personal",
+    category: "course",
     github: "",
     demo: "",
   },
@@ -48,7 +48,7 @@ export const projects: Project[] = [
     description:
       "A cloud-native course resource management platform with role-based access control, secure file uploads, metadata search, and admin monitoring.",
     tech: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Kubernetes"],
-    category: "personal",
+    category: "course",
     github: "https://github.com/kwei-zhang/CourseHub",
     // demo: "https://chalatus.com/login",
   },
@@ -57,7 +57,7 @@ export const projects: Project[] = [
     description:
       "A deep learning project for molecular property prediction that compares CNN, graph neural network, and spherical convolution approaches on the QM7b dataset.",
     tech: ["Python", "PyTorch", "Pandas", "Jupyter"],
-    category: "personal",
+    category: "course",
     github: "https://github.com/njzfjiang/SpheriChem",
     demo: "",
   },
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     tech: ["Vue", "TypeScript", "Express", "Redis", "MySQL"],
     github: "https://github.com/chaunguyenm/project-momentum",
     // demo: "https://momentum-app.ca",
-    category: "personal",
+    category: "course",
   },
   {
     title: "CS336 Language Modeling from Scratch",
