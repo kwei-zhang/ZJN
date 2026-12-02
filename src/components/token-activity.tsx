@@ -38,6 +38,7 @@ export function TokenActivity({ data }: { data: AiUsage }) {
     if (el) el.scrollLeft = el.scrollWidth;
   }, [view]);
   const width = weeks.length * SLOT;
+  const sourceTotal = sources.reduce((sum, source) => sum + source.total, 0);
   const colorOf = (id: string) => SOURCE_CLASSES[sources.findIndex((s) => s.id === id) % SOURCE_CLASSES.length];
 
   const showTip = (event: MouseEvent<Element>, value: Omit<Tip, "x" | "y">) => {
@@ -99,7 +100,7 @@ export function TokenActivity({ data }: { data: AiUsage }) {
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-lg font-medium">Token activity</h3>
-          <div className="flex gap-4 text-sm" role="tablist" aria-label="Token activity view">
+          <div className="inline-flex rounded-lg bg-muted p-[3px] text-[13px]" role="tablist" aria-label="Token activity view">
             {VIEWS.map(({ id, label }) => (
               <button
                 key={id}
@@ -108,8 +109,10 @@ export function TokenActivity({ data }: { data: AiUsage }) {
                 aria-selected={view === id}
                 onClick={() => setView(id)}
                 className={cn(
-                  "transition-colors hover:text-foreground",
-                  view === id ? "text-foreground" : "text-muted-foreground",
+                  "rounded-md px-3 py-1 transition-colors",
+                  view === id
+                    ? "bg-background font-medium text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {label}
@@ -184,6 +187,19 @@ export function TokenActivity({ data }: { data: AiUsage }) {
           </div>
         </div>
 
+        {sourceTotal > 0 && (
+          <div aria-hidden className="flex h-2 gap-0.5 overflow-hidden rounded-full bg-muted">
+            {sources
+              .filter((source) => source.total > 0)
+              .map((source) => (
+                <span
+                  key={source.id}
+                  className={colorOf(source.id)}
+                  style={{ width: `${(source.total / sourceTotal) * 100}%`, minWidth: 3 }}
+                />
+              ))}
+          </div>
+        )}
         <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
           {sources.map((source) => (
             <li key={source.id} className="flex items-center gap-2">

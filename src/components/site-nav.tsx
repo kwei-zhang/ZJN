@@ -19,8 +19,14 @@ export function SiteNav() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="font-semibold tracking-tight">
-          Kaiwei&apos;s Page
+        <Link href="/" aria-label="Kaiwei's Page — home" className="flex shrink-0 items-center gap-2.5 font-semibold tracking-tight">
+          <span
+            aria-hidden
+            className="inline-flex size-[26px] items-center justify-center rounded-[7px] bg-primary text-[13px] text-primary-foreground"
+          >
+            K
+          </span>
+          <span className="hidden sm:inline">Kaiwei&apos;s Page</span>
         </Link>
         <nav className="flex items-center gap-1">
           {links.map((link) => {
@@ -33,7 +39,7 @@ export function SiteNav() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "rounded-md px-3 py-1.5 text-sm transition-colors hover:text-foreground",
+                  "rounded-md px-2 py-1.5 text-sm sm:px-3 transition-colors hover:text-foreground",
                   active
                     ? "font-medium text-foreground"
                     : "text-muted-foreground"

@@ -1,16 +1,8 @@
 import { ExternalLink } from "lucide-react";
 
 import { GithubIcon } from "@/components/icons";
-
+import { Eyebrow } from "@/components/section-heading";
 import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import type { Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
@@ -29,30 +21,33 @@ function InProgressBadge() {
   );
 }
 
+const iconLink =
+  "inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground";
+
 export function ProjectCard({ project }: { project: Project }) {
   const inProgress = project.status === "in-progress";
 
   return (
-    <Card
+    <article
       className={cn(
-        "gap-4 transition-shadow hover:shadow-md",
+        "flex flex-col gap-3 rounded-xl border bg-card p-5 text-card-foreground transition-shadow hover:shadow-md",
         inProgress && "border-dashed",
       )}
     >
-      <CardHeader>
-        <CardTitle className="flex flex-wrap items-center gap-2 text-lg">
-          {project.title}
-          {inProgress && <InProgressBadge />}
-        </CardTitle>
-        <CardDescription>{project.description}</CardDescription>
-        <CardAction className="flex gap-2 text-muted-foreground">
+      <div className="flex min-h-7 items-center justify-between gap-2">
+        {inProgress ? (
+          <InProgressBadge />
+        ) : (
+          <Eyebrow>{project.category === "personal" ? "Personal" : "Course"}</Eyebrow>
+        )}
+        <div className="flex gap-1">
           {project.github && (
             <a
               href={project.github}
               target="_blank"
               rel="noreferrer"
               aria-label={`${project.title} on GitHub`}
-              className="transition-colors hover:text-foreground"
+              className={iconLink}
             >
               <GithubIcon className="size-4" />
             </a>
@@ -63,22 +58,22 @@ export function ProjectCard({ project }: { project: Project }) {
               target="_blank"
               rel="noreferrer"
               aria-label={`${project.title} live demo`}
-              className="transition-colors hover:text-foreground"
+              className={iconLink}
             >
               <ExternalLink className="size-4" />
             </a>
           )}
-        </CardAction>
-      </CardHeader>
-      <CardContent>
-        <div className="flex flex-wrap gap-1.5">
-          {project.tech.map((t) => (
-            <Badge key={t} variant="secondary">
-              {t}
-            </Badge>
-          ))}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+      <h3 className="text-[17px] font-semibold tracking-tight">{project.title}</h3>
+      <p className="flex-1 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+      <div className="flex flex-wrap gap-1.5">
+        {project.tech.map((t) => (
+          <Badge key={t} variant="secondary">
+            {t}
+          </Badge>
+        ))}
+      </div>
+    </article>
   );
 }

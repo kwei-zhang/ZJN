@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ProjectCard } from "@/components/project-card";
+import { ProjectGrid } from "@/components/project-grid";
 import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -9,39 +9,18 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  const personalProjects = projects.filter((p) => p.category === "personal");
-  const courseProjects = projects.filter((p) => p.category === "course");
-
   return (
-    <div className="space-y-10">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
-        <p className="text-muted-foreground">
-          A selection of things I&apos;ve built.
+    <div className="space-y-8">
+      <div className="space-y-2 pt-6">
+        <h1 className="font-display text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.02em] sm:text-5xl">
+          Projects
+        </h1>
+        <p className="max-w-[38rem] leading-relaxed text-muted-foreground">
+          A selection of things I&apos;ve built — side projects I keep coming back to, and course
+          work from UofT that went further than the assignment.
         </p>
       </div>
-
-      <section className="space-y-5">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          Personal Projects
-        </h2>
-        <div className="grid gap-5 sm:grid-cols-2">
-          {personalProjects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
-          ))}
-        </div>
-      </section>
-
-      <section className="space-y-5">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          Course Projects
-        </h2>
-        <div className="grid gap-5 sm:grid-cols-2">
-          {courseProjects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
-          ))}
-        </div>
-      </section>
+      <ProjectGrid projects={projects} />
     </div>
   );
 }

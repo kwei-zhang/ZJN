@@ -12,7 +12,7 @@ export default function ExperiencePage() {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Experience</h1>
+        <h1 className="font-display text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.02em] sm:text-5xl">Experience</h1>
         <p className="text-muted-foreground">
           Where I&apos;ve worked and what I&apos;ve done.
         </p>

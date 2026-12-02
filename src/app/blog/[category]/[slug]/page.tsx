@@ -57,7 +57,7 @@ export default async function BlogPostPage({
           <ArrowLeft className="size-4" />
           Back to {categoryLabel}
         </Link>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 className="font-display text-[2rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.5rem]">
           {post.title}
         </h1>
         <div className="flex flex-wrap items-center gap-3">

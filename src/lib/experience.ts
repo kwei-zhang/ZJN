@@ -4,6 +4,8 @@ export type Experience = {
   location: string;
   start: string;
   end: string;
+  /** One-line version of the highlights, used in the home page timeline. */
+  summary: string;
   highlights: string[];
   tech: string[];
 };
@@ -15,6 +17,8 @@ export const experiences: Experience[] = [
     location: "Toronto, Canada",
     start: "May 2026",
     end: "Present",
+    summary:
+      "Stripe checkout with ticket reservation, QR admission scanning, and Stripe Connect payouts.",
     highlights: [
       "Implemented a Stripe-based checkout flow with temporary ticket reservation and automatic expiration release, preventing overselling while recovering unpaid reserved inventory.",
       "Built QR-code ticket generation and staff scanner validation flows, enabling secure on-site admission checks with scan history tracking for auditability.",
@@ -28,6 +32,8 @@ export const experiences: Experience[] = [
     location: "Toronto, Canada",
     start: "Sep 2024",
     end: "Apr 2025",
+    summary:
+      "RAG search: +12% answer accuracy, faster retrieval, and CI/CD that cut deploy time by 80%.",
     highlights: [
       "Reduced semantic search query latency by optimizing retrieval and indexing pipelines, including chunking strategies, relevance filtering, and vector search configuration.",
       "Improved answer accuracy by 12% on a human-evaluated benchmark by refining retrieval quality, document preprocessing, and context selection for RAG responses.",
@@ -41,6 +47,8 @@ export const experiences: Experience[] = [
     location: "Remote",
     start: "Sep 2024",
     end: "Dec 2024",
+    summary:
+      "51% faster FAISS metadata filtering; context caching for Gemini in @langchain/google-genai.",
     highlights: [
       "Engineered performance optimizations for FAISS metadata filtering using lazy condition evaluation, achieving a 51% improvement in filter computation efficiency over the initial implementation.",
       "Implemented context caching for the @langchain/google-genai package by integrating Google's File and Cache Manager APIs, enabling reuse of cached inputs across Gemini model invocations to reduce redundant token processing.",
@@ -53,6 +61,8 @@ export const experiences: Experience[] = [
     location: "JiLin, China",
     start: "May 2023",
     end: "Aug 2023",
+    summary:
+      "Executive dashboard tracking conversion and retention across 20k+ users.",
     highlights: [
       "Developed an executive dashboard with Streamlit, Pandas, and Spark tracking sales conversion and retention across 20k+ users, replacing manual Excel reporting and adopted by business units for weekly reviews.",
     ],

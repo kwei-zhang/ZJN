@@ -7,6 +7,8 @@ export type Project = {
   category: ProjectCategory;
   /** Shows an "In progress" badge; omit for finished projects. */
   status?: "in-progress";
+  /** Shown in the "Featured projects" row on the home page. */
+  featured?: boolean;
   github?: string;
   demo?: string;
 };
@@ -26,6 +28,7 @@ export const projects: Project[] = [
       "An invite-only interview prep workspace covering the LeetCode Top Interview 150, STAR behavioral stories, and system design, with live voice mock interviews led by an OpenAI interviewer that verifies Python solutions with Code Interpreter.",
     tech: ["Next.js", "TypeScript", "OpenAI Realtime"],
     category: "personal",
+    featured: true,
     github: "https://github.com/kwei-zhang/Interview-Pal",
     demo: "https://www.kwei.me/interview/",
   },
@@ -35,6 +38,7 @@ export const projects: Project[] = [
       "A Raspberry Pi desktop pet robot connected to AI: an animated face on a small screen, voice conversations, and servo gestures it picks for itself, with camera vision and smart-home tools next on the roadmap.",
     tech: ["Raspberry Pi", "OpenAI API", "Voice AI", "Servos"],
     category: "personal",
+    featured: true,
     status: "in-progress",
     github: "https://github.com/kwei-zhang/ZhiJN",
   },
@@ -52,6 +56,7 @@ export const projects: Project[] = [
       "An AI lease analysis tool that uses RAG and citation-grounded reasoning to review residential lease clauses and flag potential tenant-law issues.",
     tech: ["Next.js", "TypeScript", "RAG", "SQLite"],
     category: "course",
+    featured: true,
     github: "https://github.com/zane-wan/LeaseLens",
     demo: "https://leaselens.website/",
   },

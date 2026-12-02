@@ -57,7 +57,7 @@ export default async function CategoryPage({
           <ArrowLeft className="size-4" />
           All folders
         </Link>
-        <h1 className="text-3xl font-bold tracking-tight">{found.label}</h1>
+        <h1 className="font-display text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.02em] sm:text-5xl">{found.label}</h1>
       </div>
 
       {tags.length > 0 && (

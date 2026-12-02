@@ -21,7 +21,7 @@ export default function BlogPage() {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Blog</h1>
+        <h1 className="font-display text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.02em] sm:text-5xl">Blog</h1>
         <p className="text-muted-foreground">
           Writing about software, school, and whatever I&apos;m learning.
         </p>
