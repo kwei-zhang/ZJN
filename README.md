@@ -34,6 +34,27 @@ git add content/ai-usage.json && git commit -m "Update AI token usage" && git pu
 
 Only daily token totals per source are stored, with no costs, models, sessions or project paths. Dates already in the file are kept, so history survives after the agents prune their logs. Edit `SOURCES` in `scripts/sync-ai-usage.mjs` to change which agents are counted.
 
+### Daily automatic sync (macOS)
+
+`scripts/install-usage-sync.sh` installs a launchd agent (`com.zjn.usage-sync`) that runs `scripts/usage-sync-daily.sh` every day at 23:30, or right after the Mac wakes if it was asleep. The job works in its own detached worktree under `~/Library/Application Support/zjn-usage-sync/`. It resets that worktree to `origin/main`, runs the sync, and commits and pushes `content/ai-usage.json` to `main` if anything changed. Your own checkout is never touched.
+
+```bash
+scripts/install-usage-sync.sh          # install, daily at 23:30
+scripts/install-usage-sync.sh 8 15     # or pick a time (hour, minute)
+launchctl kickstart -k gui/$(id -u)/com.zjn.usage-sync   # run it now
+tail ~/Library/Logs/zjn-usage-sync.log
+scripts/install-usage-sync.sh --uninstall
+```
+
+Things to know:
+
+- **Only changes get pushed.** A commit (`Update AI token usage (YYYY-MM-DD)`) is pushed only when the JSON changed. In practice that's about one commit, and one Vercel deploy, a day.
+- **Push retries.** If the push is rejected because `main` moved, the job resets to the new `origin/main`, re-runs the sync and tries again, up to 3 times.
+- **The Mac must be on and logged in.** Nothing runs while it's shut down or logged out. Days missed that way are filled in on the next run, because ccusage and the Codex app-server both return full history.
+- **Paths are fixed at install time.** The installer records the current `node` directory and this repo's path. Re-run it after switching Node versions (nvm) or moving the repo.
+- **launchd runs a copy.** After changing `usage-sync-daily.sh`, re-run the installer.
+- **Where to look:** the log is `~/Library/Logs/zjn-usage-sync.log`. Run `launchctl print gui/$(id -u)/com.zjn.usage-sync` to see the agent's state and schedule.
+
 ## Writing a blog post
 
 Add a markdown file to a folder under `content/blog/` (e.g. `content/blog/Quotes/my-post.md`). Each folder is a blog section, and the filename becomes the URL slug (`/blog/quotes/my-post`).
