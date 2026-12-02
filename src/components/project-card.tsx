@@ -12,12 +12,38 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import type { Project } from "@/lib/projects";
+import { cn } from "@/lib/utils";
+
+function InProgressBadge() {
+  return (
+    <Badge
+      variant="outline"
+      className="gap-1.5 border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400"
+    >
+      <span className="relative flex size-1.5">
+        <span className="absolute inline-flex size-full rounded-full bg-amber-500 opacity-75 motion-safe:animate-ping" />
+        <span className="relative inline-flex size-1.5 rounded-full bg-amber-500" />
+      </span>
+      In progress
+    </Badge>
+  );
+}
 
 export function ProjectCard({ project }: { project: Project }) {
+  const inProgress = project.status === "in-progress";
+
   return (
-    <Card className="gap-4 transition-shadow hover:shadow-md">
+    <Card
+      className={cn(
+        "gap-4 transition-shadow hover:shadow-md",
+        inProgress && "border-dashed",
+      )}
+    >
       <CardHeader>
-        <CardTitle className="text-lg">{project.title}</CardTitle>
+        <CardTitle className="flex flex-wrap items-center gap-2 text-lg">
+          {project.title}
+          {inProgress && <InProgressBadge />}
+        </CardTitle>
         <CardDescription>{project.description}</CardDescription>
         <CardAction className="flex gap-2 text-muted-foreground">
           {project.github && (

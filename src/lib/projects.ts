@@ -5,6 +5,8 @@ export type Project = {
   description: string;
   tech: string[];
   category: ProjectCategory;
+  /** Shows an "In progress" badge; omit for finished projects. */
+  status?: "in-progress";
   github?: string;
   demo?: string;
 };
@@ -17,6 +19,32 @@ export const projects: Project[] = [
     tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     category: "personal",
     github: "https://github.com/kwei-zhang/ZJN",
+  },
+  {
+    title: "Interview Pal",
+    description:
+      "An invite-only interview prep workspace covering the LeetCode Top Interview 150, STAR behavioral stories, and system design, with live voice mock interviews led by an OpenAI interviewer that verifies Python solutions with Code Interpreter.",
+    tech: ["Next.js", "TypeScript", "Neon PostgreSQL", "OpenAI Realtime", "Monaco"],
+    category: "personal",
+    github: "https://github.com/kwei-zhang/Interview-Pal",
+    demo: "https://www.kwei.me/interview/",
+  },
+  {
+    title: "ZhiJN Desk Pet",
+    description:
+      "A Raspberry Pi desktop pet robot connected to AI: an animated face on a small screen, voice conversations, and servo gestures it picks for itself, with camera vision and smart-home tools next on the roadmap.",
+    tech: ["Raspberry Pi", "OpenAI API", "Voice AI", "Servos"],
+    category: "personal",
+    status: "in-progress",
+    github: "https://github.com/kwei-zhang/ZhiJN",
+  },
+  {
+    title: "Wanderlit",
+    description:
+      "A world map that lights up one place at a time, only after I've actually traveled there in person, turning real trips into a glowing record of everywhere I've been.",
+    tech: ["Web App", "Interactive Map", "Geolocation"],
+    category: "personal",
+    status: "in-progress",
   },
   {
     title: "LeaseLens",
