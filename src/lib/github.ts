@@ -115,6 +115,21 @@ export async function putFile(
   return { htmlUrl: data.content.html_url, commitUrl: data.commit.html_url };
 }
 
+/** Delete a file; `sha` must be its current blob sha. */
+export async function deleteFile(
+  path: string,
+  sha: string,
+  message: string,
+): Promise<{ commitUrl: string; commitSha: string }> {
+  const { branch } = config();
+  const data = await gh<{ commit: { html_url: string; sha: string } }>(
+    "DELETE",
+    contentsRoute(path),
+    { message, sha, branch },
+  );
+  return { commitUrl: data.commit.html_url, commitSha: data.commit.sha };
+}
+
 /**
  * Move a file (optionally with new content) in a single commit, so a
  * rename triggers one deployment instead of two.

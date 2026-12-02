@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import {
   createDraft,
+  deletePost,
   getTemplate,
   listPosts,
   listSections,
@@ -15,6 +16,7 @@ import {
 const INSTRUCTIONS = `Tools for writing posts on Kaiwei's blog. Posts are markdown files grouped into sections (folders).
 Workflow: call list_sections, then get_template for the target section, then create_draft.
 New posts are always saved as hidden drafts. Only call publish_draft when the user explicitly asks to publish.
+Only call delete_post when the user explicitly asks to delete a specific post; confirm the title with them first.
 Pass the markdown body without a frontmatter block; title, date, description and tags are separate fields.`;
 
 // Tool handlers return JSON text; thrown errors become MCP tool errors the model can read.
@@ -139,6 +141,25 @@ const mcpHandler = createMcpHandler(
         annotations: { readOnlyHint: false, destructiveHint: false },
       },
       (input) => run(() => publishDraft(input)),
+    );
+
+    server.registerTool(
+      "delete_post",
+      {
+        title: "Delete post",
+        description:
+          "Delete a draft or published post (removes it from the site). Only call this when the user explicitly asks to delete this post. If the slug exists as both a draft and a published post, pass status.",
+        inputSchema: z.object({
+          section,
+          slug,
+          status: z
+            .enum(["draft", "published"])
+            .optional()
+            .describe("Which version to delete; only needed if both exist."),
+        }),
+        annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false },
+      },
+      (input) => run(() => deletePost(input)),
     );
   },
   {

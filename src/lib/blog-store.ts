@@ -4,7 +4,7 @@
 
 import matter from "gray-matter";
 
-import { getFile, listDir, moveFile, putFile } from "@/lib/github";
+import { deleteFile, getFile, listDir, moveFile, putFile } from "@/lib/github";
 import { formatCategoryLabel, isHidden, slugify } from "@/lib/posts";
 
 const BLOG_ROOT = "content/blog";
@@ -55,6 +55,10 @@ function assertSlug(slug: string) {
     throw new Error(
       `Invalid slug "${slug}". Use lowercase letters, digits and single hyphens, e.g. "my-first-post".`,
     );
+  }
+  // The draft path for "template" would be _template.md, the section template.
+  if (`_${slug}.md` === TEMPLATE_FILE) {
+    throw new Error(`"${slug}" is reserved for the section template. Pick another slug.`);
   }
 }
 
@@ -308,6 +312,51 @@ export async function updateDraft(input: {
     slug: input.slug,
     githubUrl: result.htmlUrl,
     commitUrl: result.commitUrl,
+  };
+}
+
+export async function deletePost(input: { section: string; slug: string; status?: PostStatus }) {
+  assertSlug(input.slug);
+  const section = await resolveSection(input.section);
+
+  const candidates = (
+    await Promise.all(
+      (input.status ? [input.status] : (["draft", "published"] as const)).map(async (status) => {
+        const path = postPath(section, input.slug, status);
+        const file = await getFile(path);
+        return file ? { status, path, file } : null;
+      }),
+    )
+  ).filter((c) => c !== null);
+
+  if (candidates.length === 0) {
+    const kind = input.status ? `${input.status} post` : "post or draft";
+    throw new Error(`No ${kind} "${input.slug}" in section ${section.label}.`);
+  }
+  if (candidates.length > 1) {
+    throw new Error(
+      `"${input.slug}" exists as both a draft and a published post in ${section.label}. Pass status "draft" or "published".`,
+    );
+  }
+
+  const [{ status, path, file }] = candidates;
+  const { fm } = parse(file.content);
+  const result = await deleteFile(
+    path,
+    file.sha,
+    commitMessage(status === "draft" ? "delete draft" : "delete", section, input.slug),
+  );
+  return {
+    deleted: true,
+    status,
+    section: section.label,
+    slug: input.slug,
+    title: fm.title,
+    commitUrl: result.commitUrl,
+    note:
+      status === "published"
+        ? "Removed from the site after the next Vercel deployment. Recoverable from git history (the file's last version is in the parent of this commit)."
+        : "Draft deleted. Recoverable from git history (the file's last version is in the parent of this commit).",
   };
 }
 
