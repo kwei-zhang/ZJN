@@ -24,7 +24,7 @@ export const projects: Project[] = [
     title: "Interview Pal",
     description:
       "An invite-only interview prep workspace covering the LeetCode Top Interview 150, STAR behavioral stories, and system design, with live voice mock interviews led by an OpenAI interviewer that verifies Python solutions with Code Interpreter.",
-    tech: ["Next.js", "TypeScript", "Neon PostgreSQL", "OpenAI Realtime", "Monaco"],
+    tech: ["Next.js", "TypeScript", "OpenAI Realtime"],
     category: "personal",
     github: "https://github.com/kwei-zhang/Interview-Pal",
     demo: "https://www.kwei.me/interview/",
