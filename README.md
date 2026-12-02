@@ -18,6 +18,22 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Updating AI token usage
+
+The homepage's "AI Token Usage" panel reads `content/ai-usage.json`. Refresh it, then commit and push:
+
+- **Codex**: the signed-in account's full daily history, from the Codex app-server (`codex app-server`, method `account/usage/read`). The script finds the Codex CLI bundled with ChatGPT.app, or set `CODEX_BIN`. If it can't reach Codex, it falls back to local logs.
+- **Claude Code, Antigravity, DeepSeek Harness**: local logs, via [ccusage](https://github.com/ryoppippi/ccusage). Claude Code has no CLI or API for daily usage on a subscription plan.
+
+The app-server's sign-in isn't allowed for hosted services, so run this on your own machine, never on Vercel.
+
+```bash
+npm run usage:sync
+git add content/ai-usage.json && git commit -m "Update AI token usage" && git push
+```
+
+Only daily token totals per source are stored, with no costs, models, sessions or project paths. Dates already in the file are kept, so history survives after the agents prune their logs. Edit `SOURCES` in `scripts/sync-ai-usage.mjs` to change which agents are counted.
+
 ## Writing a blog post
 
 Add a markdown file to a folder under `content/blog/` (e.g. `content/blog/Quotes/my-post.md`). Each folder is a blog section, and the filename becomes the URL slug (`/blog/quotes/my-post`).
