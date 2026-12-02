@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
+import { TokenActivity } from "@/components/token-activity";
+import { getAiUsage } from "@/lib/ai-usage";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,6 +21,14 @@ const skills = [
 ];
 
 export default function Home() {
+  const usage = getAiUsage();
+  const usageUpdated = new Intl.DateTimeFormat("en", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${usage.asOf}T00:00:00Z`));
+
   return (
     <div className="space-y-12">
       {/* Hero */}
@@ -96,6 +106,19 @@ export default function Home() {
             </Badge>
           ))}
         </div>
+      </section>
+
+      <Separator />
+
+      {/* AI token usage */}
+      <section className="space-y-6">
+        <div className="space-y-1">
+          <h2 className="text-2xl font-semibold tracking-tight">AI Token Usage</h2>
+          <p className="text-sm text-muted-foreground">
+            Combined across Claude Code, Codex, Antigravity and DeepSeek · updated {usageUpdated}
+          </p>
+        </div>
+        <TokenActivity data={usage} />
       </section>
     </div>
   );

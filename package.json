@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "usage:sync": "node scripts/sync-ai-usage.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.4.0",
