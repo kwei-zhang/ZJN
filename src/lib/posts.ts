@@ -25,7 +25,7 @@ export type PostCategory = {
 
 // Turn a folder name into a URL-safe slug. Spaces and underscores become
 // hyphens so a folder like "Machine Learning" maps to "machine-learning".
-function slugify(name: string): string {
+export function slugify(name: string): string {
   return name
     .trim()
     .toLowerCase()
@@ -38,7 +38,7 @@ function slugify(name: string): string {
 // Turn a folder name into a display label. Hyphens/underscores become spaces
 // and all-lowercase words are capitalized, while words that already carry
 // casing (e.g. "CS336", "iOS") are left untouched.
-function formatCategoryLabel(name: string): string {
+export function formatCategoryLabel(name: string): string {
   return name
     .replace(/[-_]+/g, " ")
     .split(/\s+/)
@@ -62,6 +62,12 @@ function getCategoryDir(slug: string): string | null {
       )
       .find((dir) => slugify(dir) === slug) ?? null
   );
+}
+
+// Files starting with "_" (e.g. "_template.md") stay in the repo as templates
+// or drafts but are never listed or served.
+export function isHidden(name: string): boolean {
+  return name.startsWith("_");
 }
 
 function readPostFile(dir: string, file: string): PostMeta {
@@ -88,7 +94,7 @@ export function getAllPosts(): PostMeta[] {
     if (!fs.statSync(dirPath).isDirectory()) continue;
 
     for (const file of fs.readdirSync(dirPath)) {
-      if (!file.endsWith(".md")) continue;
+      if (!file.endsWith(".md") || isHidden(file)) continue;
       posts.push(readPostFile(dir, file));
     }
   }
@@ -137,7 +143,7 @@ export function getPostBySlug(slug: string): Post | null {
   const [categorySlug, ...rest] = slug.split("/");
   const fileSlug = rest.join("/");
   const dir = getCategoryDir(categorySlug);
-  if (!dir || !fileSlug) return null;
+  if (!dir || !fileSlug || isHidden(fileSlug)) return null;
 
   const fullPath = path.join(postsDirectory, dir, `${fileSlug}.md`);
   if (!fs.existsSync(fullPath)) return null;

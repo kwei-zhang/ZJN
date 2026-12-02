@@ -20,7 +20,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Writing a blog post
 
-Add a markdown file to `content/blog/`. The filename becomes the URL slug.
+Add a markdown file to a folder under `content/blog/` (e.g. `content/blog/Quotes/my-post.md`). Each folder is a blog section, and the filename becomes the URL slug (`/blog/quotes/my-post`).
+
+Files whose names start with `_` (such as `content/blog/Quotes/_template.md`) are ignored by the site, so they can be used as templates or drafts.
 
 ```markdown
 ---
@@ -34,6 +36,41 @@ Post content in markdown...
 ```
 
 Posts support GitHub-flavored markdown (tables, task lists) and syntax-highlighted code blocks.
+
+## Blog MCP server
+
+`/api/mcp` is a remote [MCP](https://modelcontextprotocol.io) server that lets an AI assistant (claude.ai, Claude Desktop, Claude Code) write posts. The deployed filesystem is read-only, so it commits markdown files to this GitHub repo, and Vercel redeploys.
+
+New posts are saved as hidden drafts (`_<slug>.md`). They go live only when `publish_draft` renames them to `<slug>.md`. Published posts can't be edited or deleted through MCP.
+
+| Tool | What it does |
+|---|---|
+| `list_sections` | Sections with published/draft counts |
+| `list_posts` | Posts and drafts, optionally for one section |
+| `read_post` | Full markdown of a post or draft |
+| `get_template` | The section's `_template.md`, or a default template |
+| `create_draft` | New draft (creates the section folder if needed) |
+| `update_draft` | Edit a draft's fields or body |
+| `publish_draft` | Draft → published, in one commit |
+
+### Environment variables
+
+| Variable | Required | Notes |
+|---|---|---|
+| `BLOG_MCP_TOKEN` | yes | Shared secret clients send as `Authorization: Bearer <token>`. Generate with `openssl rand -hex 32`. |
+| `GITHUB_TOKEN` | yes | Fine-grained personal access token with access to **only this repo** and **Contents: Read and write**. |
+| `GITHUB_REPO` | no | Defaults to `kwei-zhang/ZJN`. |
+| `GITHUB_BRANCH` | no | Defaults to `main`. Point it at a test branch for local testing. |
+| `SITE_URL` | no | Used for links in tool results. Defaults to Vercel's production URL. |
+
+Set them in the Vercel project settings, and in `.env.local` for local development.
+
+### Connecting
+
+- **claude.ai:** Settings → Connectors → Add custom connector. URL `https://<your-domain>/api/mcp`, and under Request headers add `Authorization: Bearer <BLOG_MCP_TOKEN>`.
+- **Claude Code:** `claude mcp add --transport http blog https://<your-domain>/api/mcp --header "Authorization: Bearer <BLOG_MCP_TOKEN>"`
+
+Commits that only touch draft files (`content/blog/*/_*.md`) don't trigger a Vercel build (see `ignoreCommand` in `vercel.json`).
 
 ## Customizing
 
