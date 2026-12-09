@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-08T04:30:16.512Z",
-  "asOf": "2026-12-07",
+  "updatedAt": "2026-12-09T04:37:00.158Z",
+  "asOf": "2026-12-08",
   "timeZone": "America/Toronto",
   "sources": [
     "claude",
@@ -620,18 +620,27 @@
     },
     {
       "date": "2026-12-06",
-      "total": 8796655,
+      "total": 26680649,
       "bySource": {
         "claude": 2183259,
-        "codex": 6613396
+        "codex": 24497390
       }
     },
     {
       "date": "2026-12-07",
-      "total": 45149657,
+      "total": 62150222,
       "bySource": {
         "claude": 42253797,
+        "codex": 17000565,
         "antigravity": 2895860
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "total": 52374761,
+      "bySource": {
+        "claude": 51383907,
+        "antigravity": 990854
       }
     }
   ]
