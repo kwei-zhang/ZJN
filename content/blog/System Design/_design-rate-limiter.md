@@ -41,25 +41,9 @@ System design notes on designing a rate limiter: the clarifying questions to ask
 
 ### Architecture diagram
 
-```mermaid
-flowchart LR
-    Client["Client"] --> RL{{"Rate limiter middleware"}}
-    RL -- "success" --> API["API Servers"]
-    RL --> Redis[("Redis")]
-    RL --> Cache[("Cache<br/>(cached rules)")]
-    Workers["Workers"] --> Cache
-    Workers --> Rules["Rules"]
+![Rate limiter architecture (Figure 4-13)](/blog/system-design/media/design-rate-limiter/rate-limiter-architecture.png)
 
-    RL -- "rate limited" --> J((" "))
-    J -- "429: too many requests" --> Client
-    J -. "option 1" .-> Drop["Request dropped"]
-    J -. "option 2" .-> MQ["Message queue"]
-
-    linkStyle 6 stroke:red
-    linkStyle 7 stroke:red
-```
-
-*Figure 4-13 (recreated): rate limiter middleware architecture.*
+*Figure 4-13: rate limiter middleware architecture.*
 
 How to read the diagram:
 
