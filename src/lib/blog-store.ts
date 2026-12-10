@@ -270,7 +270,7 @@ export async function createDraft(input: {
   };
 }
 
-export async function updateDraft(input: {
+type PostEdit = {
   section: string;
   slug: string;
   title?: string;
@@ -278,40 +278,68 @@ export async function updateDraft(input: {
   tags?: string[];
   body?: string;
   date?: string;
-}) {
+};
+
+// Rewrites one version of a post: only the fields passed change, and frontmatter keys
+// this tool doesn't know about are kept. The sha makes GitHub refuse the write if the
+// file changed since it was read, instead of overwriting someone else's edit.
+async function editPost(input: PostEdit, status: PostStatus) {
   assertSlug(input.slug);
   if (input.body !== undefined) assertBody(input.body);
   if (input.date !== undefined) assertDate(input.date);
+  const changes = (["title", "description", "tags", "body", "date"] as const).filter((k) => input[k] !== undefined);
+  if (changes.length === 0) throw new Error("Nothing to change: pass at least one of title, description, tags, body or date.");
 
   const section = await resolveSection(input.section);
-  const path = postPath(section, input.slug, "draft");
+  const path = postPath(section, input.slug, status);
   const file = await getFile(path);
   if (!file) {
-    const published = await getFile(postPath(section, input.slug, "published"));
+    const other = status === "draft" ? "published" : "draft";
+    const exists = await getFile(postPath(section, input.slug, other));
     throw new Error(
-      published
-        ? `"${input.slug}" is already published. Only drafts can be edited through MCP; edit published posts in the repo.`
-        : `No draft "${input.slug}" in section ${section.label}.`,
+      exists
+        ? `"${input.slug}" in ${section.label} is ${other === "draft" ? "a draft" : "published"}. Use ${other === "draft" ? "update_draft" : "update_post"} instead.`
+        : `No ${status === "draft" ? "draft" : "published post"} "${input.slug}" in section ${section.label}.`,
     );
   }
 
+  const { data } = matter(file.content);
   const { fm, body } = parse(file.content);
-  const markdown = toMarkdown(
-    {
-      title: input.title ?? fm.title,
-      date: input.date ?? fm.date,
-      description: input.description ?? fm.description,
-      tags: input.tags ?? fm.tags,
-    },
-    input.body ?? body,
-  );
-  const result = await putFile(path, markdown, commitMessage("update draft", section, input.slug), file.sha);
+  const markdown = matter.stringify((input.body ?? body).trim() + "\n", {
+    ...data,
+    title: input.title ?? fm.title,
+    date: input.date ?? fm.date,
+    description: input.description ?? fm.description,
+    tags: input.tags ?? fm.tags,
+  });
+  const action = status === "draft" ? "update draft" : "update";
+  const result = await putFile(path, markdown, commitMessage(action, section, input.slug), file.sha);
+  return { section, result, changes };
+}
+
+export async function updateDraft(input: PostEdit) {
+  const { section, result, changes } = await editPost(input, "draft");
   return {
     status: "draft" as const,
     section: section.label,
     slug: input.slug,
+    changed: changes,
     githubUrl: result.htmlUrl,
     commitUrl: result.commitUrl,
+  };
+}
+
+export async function updatePost(input: PostEdit) {
+  const { section, result, changes } = await editPost(input, "published");
+  return {
+    status: "published" as const,
+    section: section.label,
+    slug: input.slug,
+    changed: changes,
+    url: siteUrl(`/blog/${section.slug}/${input.slug}`),
+    githubUrl: result.htmlUrl,
+    commitUrl: result.commitUrl,
+    note: "Live after the next Vercel deployment finishes (usually 1-2 minutes). The previous version is in git history.",
   };
 }
 

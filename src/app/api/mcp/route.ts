@@ -11,12 +11,14 @@ import {
   publishDraft,
   readPost,
   updateDraft,
+  updatePost,
   uploadImage,
 } from "@/lib/blog-store";
 
 const INSTRUCTIONS = `Tools for writing posts on Kaiwei's blog. Posts are markdown files grouped into sections (folders).
 Workflow: call list_sections, then get_template for the target section, then create_draft.
 New posts are always saved as hidden drafts. Only call publish_draft when the user explicitly asks to publish.
+Edit drafts with update_draft. update_post changes a published post on the live site: only call it when the user asks to change that post, and read_post first so you keep the parts they didn't ask to change.
 Only call delete_post when the user explicitly asks to delete a specific post; confirm the title with them first.
 Pass the markdown body without a frontmatter block; title, date, description and tags are separate fields.
 To add an image to a post, call upload_image with the post's section and slug, then put the markdown it returns into the draft's body.`;
@@ -109,24 +111,38 @@ const mcpHandler = createMcpHandler(
       (input) => run(() => createDraft(input)),
     );
 
+    const editFields = {
+      section,
+      slug,
+      title: z.string().min(1).optional(),
+      description: z.string().optional(),
+      tags: z.array(z.string()).optional(),
+      body: z.string().min(1).optional().describe("New full markdown body, without frontmatter."),
+      date: date.optional(),
+    };
+
     server.registerTool(
       "update_draft",
       {
         title: "Update draft",
         description:
-          "Edit an existing draft. Only the fields you pass are changed; body replaces the whole body. Published posts cannot be edited.",
-        inputSchema: z.object({
-          section,
-          slug,
-          title: z.string().min(1).optional(),
-          description: z.string().optional(),
-          tags: z.array(z.string()).optional(),
-          body: z.string().min(1).optional().describe("New full markdown body, without frontmatter."),
-          date: date.optional(),
-        }),
+          "Edit an existing draft. Only the fields you pass are changed; body replaces the whole body. For published posts use update_post.",
+        inputSchema: z.object(editFields),
         annotations: { readOnlyHint: false, destructiveHint: false },
       },
       (input) => run(() => updateDraft(input)),
+    );
+
+    server.registerTool(
+      "update_post",
+      {
+        title: "Update published post",
+        description:
+          "Edit a published post; the change goes live after the next deployment. Only the fields you pass are changed; body replaces the whole body, so read_post first. Only call this when the user asks to change this post. For drafts use update_draft.",
+        inputSchema: z.object(editFields),
+        annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true },
+      },
+      (input) => run(() => updatePost(input)),
     );
 
     server.registerTool(

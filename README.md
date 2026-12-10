@@ -78,7 +78,7 @@ Posts support GitHub-flavored markdown (tables, task lists) and syntax-highlight
 
 `/api/mcp` is a remote [MCP](https://modelcontextprotocol.io) server that lets an AI assistant (claude.ai, Claude Desktop, Claude Code) write posts. The deployed filesystem is read-only, so it commits markdown files to this GitHub repo, and Vercel redeploys.
 
-New posts are saved as hidden drafts (`_<slug>.md`). They go live only when `publish_draft` renames them to `<slug>.md`. Published posts can't be edited through MCP, but `delete_post` can remove drafts or published posts (each deletion is a commit, so it can be restored from git history).
+New posts are saved as hidden drafts (`_<slug>.md`). They go live only when `publish_draft` renames them to `<slug>.md`. `update_post` edits a published post in place, and `delete_post` removes drafts or published posts. Each change is a commit, so earlier versions can be restored from git history.
 
 | Tool | What it does |
 |---|---|
@@ -88,6 +88,7 @@ New posts are saved as hidden drafts (`_<slug>.md`). They go live only when `pub
 | `get_template` | The section's `_template.md`, or a default template |
 | `create_draft` | New draft (creates the section folder if needed) |
 | `update_draft` | Edit a draft's fields or body |
+| `update_post` | Edit a published post's fields or body (goes live on the next deploy) |
 | `publish_draft` | Draft → published, in one commit |
 | `delete_post` | Delete a draft or published post |
 | `upload_image` | Commit an image (base64 or an https URL) for a post and return its markdown |
