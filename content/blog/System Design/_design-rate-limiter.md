@@ -48,12 +48,12 @@ flowchart LR
     RL --> Redis[("Redis")]
     RL --> Cache[("Cache<br/>(cached rules)")]
     Workers["Workers"] --> Cache
-    Rules["Rules"] --> Workers
+    Workers --> Rules["Rules"]
 
-    RL -- "rate limited" --> Limited((" "))
-    Limited -- "429: too many requests" --> Client
-    Limited -. "option 1" .-> Drop["Request dropped"]
-    Limited -. "option 2" .-> MQ["Message queue"]
+    RL -- "rate limited" --> J((" "))
+    J -- "429: too many requests" --> Client
+    J -. "option 1" .-> Drop["Request dropped"]
+    J -. "option 2" .-> MQ["Message queue"]
 
     linkStyle 6 stroke:red
     linkStyle 7 stroke:red
@@ -64,7 +64,7 @@ flowchart LR
 How to read the diagram:
 
 - The **Client** sends its request to the **Rate limiter middleware**.
-- The middleware checks **Redis**, and reads the rules from the **Cache (cached rules)**. **Workers** load the rules from the separate **Rules** store into the cache.
+- The middleware checks **Redis**, and is connected to the **Cache (cached rules)**. **Workers** are connected to the cache and, with an upward arrow, to the separate **Rules** store.
 - If the request passes (**success**), it is forwarded to the **API Servers**.
 - If the request is **rate limited**, the client gets **429: too many requests**, and there are two options for the request: **option 1**, the request is dropped; **option 2**, it is put on a **Message queue**.
 
