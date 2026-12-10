@@ -90,6 +90,7 @@ New posts are saved as hidden drafts (`_<slug>.md`). They go live only when `pub
 | `update_draft` | Edit a draft's fields or body |
 | `publish_draft` | Draft → published, in one commit |
 | `delete_post` | Delete a draft or published post |
+| `upload_image` | Commit an image (base64 or an https URL) for a post and return its markdown |
 
 ### Environment variables
 
@@ -108,7 +109,9 @@ Set them in the Vercel project settings, and in `.env.local` for local developme
 - **claude.ai:** Settings → Connectors → Add custom connector. URL `https://<your-domain>/api/mcp`, and under Request headers add `Authorization: Bearer <BLOG_MCP_TOKEN>`.
 - **Claude Code:** `claude mcp add --transport http blog https://<your-domain>/api/mcp --header "Authorization: Bearer <BLOG_MCP_TOKEN>"`
 
-Commits that only touch draft files (`content/blog/*/_*.md`) don't trigger a Vercel build (see `ignoreCommand` in `vercel.json`).
+Commits that only touch draft files (`content/blog/*/_*.md`) don't trigger a Vercel build (see `ignoreCommand` in `vercel.json`). Image uploads do, since the site has to serve the new file.
+
+A post's media is stored at `public/blog/<section>/media/<note>/<name>.<ext>` and served at `/blog/<section>/media/<note>/<name>.<ext>`, where `<section>` and `<note>` are the URL slugs of the section and the post. Images are PNG, JPEG, GIF, WebP or AVIF up to 4 MB (Vercel's request limit), with the format checked from the file's bytes. SVG isn't accepted, because the site would serve it from its own origin.
 
 ## Customizing
 

@@ -11,13 +11,15 @@ import {
   publishDraft,
   readPost,
   updateDraft,
+  uploadImage,
 } from "@/lib/blog-store";
 
 const INSTRUCTIONS = `Tools for writing posts on Kaiwei's blog. Posts are markdown files grouped into sections (folders).
 Workflow: call list_sections, then get_template for the target section, then create_draft.
 New posts are always saved as hidden drafts. Only call publish_draft when the user explicitly asks to publish.
 Only call delete_post when the user explicitly asks to delete a specific post; confirm the title with them first.
-Pass the markdown body without a frontmatter block; title, date, description and tags are separate fields.`;
+Pass the markdown body without a frontmatter block; title, date, description and tags are separate fields.
+To add an image to a post, call upload_image with the post's section and slug, then put the markdown it returns into the draft's body.`;
 
 // Tool handlers return JSON text; thrown errors become MCP tool errors the model can read.
 async function run(fn: () => Promise<unknown>) {
@@ -125,6 +127,29 @@ const mcpHandler = createMcpHandler(
         annotations: { readOnlyHint: false, destructiveHint: false },
       },
       (input) => run(() => updateDraft(input)),
+    );
+
+    server.registerTool(
+      "upload_image",
+      {
+        title: "Upload image",
+        description:
+          "Upload an image (PNG, JPEG, GIF, WebP or AVIF, up to 4 MB) for a post. It is served at /blog/<section>/media/<note>/<name>.<ext>. Pass exactly one of data (base64) or url (https). Returns a markdown snippet to put in that post's body. Fails if the name is taken for that post.",
+        inputSchema: z.object({
+          section,
+          note: slug.describe(
+            'Slug of the post the image belongs to, e.g. "my-first-post". The post does not need to exist yet.',
+          ),
+          name: z
+            .string()
+            .describe('File name without extension: lowercase letters, digits, "-" or "_", e.g. "attention_diagram".'),
+          alt: z.string().optional().describe("Alt text describing the image; defaults to the name."),
+          data: z.string().optional().describe("The image as base64, or as a data: URL."),
+          url: z.string().optional().describe("An https:// URL to fetch the image from."),
+        }),
+        annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+      },
+      (input) => run(() => uploadImage(input)),
     );
 
     server.registerTool(

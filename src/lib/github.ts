@@ -94,20 +94,24 @@ export async function getFile(path: string): Promise<RepoFile | null> {
   }
 }
 
-/** Create a file, or update it when `sha` (its current blob sha) is given. */
+/**
+ * Create a file, or update it when `sha` (its current blob sha) is given.
+ * A string is written as UTF-8 text; a Buffer is written as-is (binary files).
+ */
 export async function putFile(
   path: string,
-  content: string,
+  content: string | Buffer,
   message: string,
   sha?: string,
 ): Promise<{ htmlUrl: string; commitUrl: string }> {
   const { branch } = config();
+  const bytes = typeof content === "string" ? Buffer.from(content, "utf8") : content;
   const data = await gh<{ content: { html_url: string }; commit: { html_url: string } }>(
     "PUT",
     contentsRoute(path),
     {
       message,
-      content: Buffer.from(content, "utf8").toString("base64"),
+      content: bytes.toString("base64"),
       branch,
       ...(sha ? { sha } : {}),
     },

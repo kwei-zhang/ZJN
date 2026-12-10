@@ -390,3 +390,113 @@ export async function publishDraft(input: { section: string; slug: string; date?
     note: "Live after the next Vercel deployment finishes (usually 1-2 minutes).",
   };
 }
+
+// ---------- images ----------
+
+// Media for a post lives in public/blog/<section>/media/<note>/, so the site serves it at
+// /blog/<section>/media/<note>/<name>.<ext>, where <section> and <note> are URL slugs.
+const MEDIA_RE = /^[a-z0-9]+([-_][a-z0-9]+)*$/;
+
+function mediaDir(section: Section, note: string): string {
+  return `blog/${section.slug}/media/${note}`;
+}
+// Vercel caps a function's request body at 4.5 MB, and base64 adds a third.
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+
+// The format comes from the file's own bytes, never from the caller's name or type.
+// SVG is left out on purpose: served from the site's origin it could run scripts.
+function sniffImage(bytes: Buffer): { ext: string; mime: string } | null {
+  const ascii = (start: number, end: number) => bytes.subarray(start, end).toString("latin1");
+  if (bytes.length >= 8 && bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
+    return { ext: "png", mime: "image/png" };
+  }
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    return { ext: "jpg", mime: "image/jpeg" };
+  }
+  if (ascii(0, 6) === "GIF87a" || ascii(0, 6) === "GIF89a") return { ext: "gif", mime: "image/gif" };
+  if (ascii(0, 4) === "RIFF" && ascii(8, 12) === "WEBP") return { ext: "webp", mime: "image/webp" };
+  if (ascii(4, 8) === "ftyp" && /^avi[fs]$/.test(ascii(8, 12))) return { ext: "avif", mime: "image/avif" };
+  return null;
+}
+
+function decodeBase64(data: string): Buffer {
+  const base64 = data.replace(/^data:[^;,]*;base64,/, "").replace(/\s+/g, "");
+  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(base64) || base64.length === 0) {
+    throw new Error("`data` must be base64 (optionally a data: URL), with no other text.");
+  }
+  return Buffer.from(base64, "base64");
+}
+
+async function fetchImage(url: string): Promise<Buffer> {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new Error(`Invalid url "${url}".`);
+  }
+  if (parsed.protocol !== "https:") throw new Error("Only https:// image URLs are supported.");
+
+  const res = await fetch(parsed, { signal: AbortSignal.timeout(15_000), cache: "no-store" });
+  if (!res.ok) throw new Error(`Fetching the image failed: ${res.status} ${res.statusText}`);
+  const declared = Number(res.headers.get("content-length"));
+  if (declared > MAX_IMAGE_BYTES) throw new Error(tooLarge(declared));
+  const bytes = Buffer.from(await res.arrayBuffer());
+  if (bytes.length > MAX_IMAGE_BYTES) throw new Error(tooLarge(bytes.length));
+  return bytes;
+}
+
+function tooLarge(bytes: number): string {
+  const mb = (n: number) => `${(n / 1024 / 1024).toFixed(1)} MB`;
+  return `Image is ${mb(bytes)}; the limit is ${mb(MAX_IMAGE_BYTES)}. Resize or compress it first.`;
+}
+
+export async function uploadImage(input: {
+  section: string;
+  note: string;
+  name: string;
+  alt?: string;
+  data?: string;
+  url?: string;
+}) {
+  if (Boolean(input.data) === Boolean(input.url)) {
+    throw new Error("Pass exactly one of `data` (base64) or `url` (https).");
+  }
+  assertSlug(input.note);
+  if (!MEDIA_RE.test(input.name)) {
+    throw new Error(
+      `Invalid image name "${input.name}". Use lowercase letters, digits, "-" or "_", without an extension, e.g. "attention_diagram".`,
+    );
+  }
+
+  const bytes = input.data ? decodeBase64(input.data) : await fetchImage(input.url!);
+  if (bytes.length > MAX_IMAGE_BYTES) throw new Error(tooLarge(bytes.length));
+  const format = sniffImage(bytes);
+  if (!format) throw new Error("Not a supported image. Use PNG, JPEG, GIF, WebP or AVIF.");
+
+  // A section that does not exist yet is fine: the draft that uses the image may create it.
+  const section = await resolveSection(input.section, true);
+  const dir = mediaDir(section, input.note);
+  const file = `${input.name}.${format.ext}`;
+  const path = `public/${dir}/${file}`;
+  if ((await listDir(`public/${dir}`)).some((e) => e.name.replace(/\.[^.]+$/, "") === input.name)) {
+    throw new Error(
+      `An image named "${input.name}" already exists for ${section.label}/${input.note}. Pick another name.`,
+    );
+  }
+
+  const result = await putFile(path, bytes, `blog: add media ${section.slug}/${input.note}/${file} (via MCP)`);
+  const sitePath = `/${dir}/${file}`;
+  const alt = (input.alt ?? input.name.replace(/-/g, " ")).replace(/[[\]\n]/g, " ").trim();
+  return {
+    section: section.label,
+    note: input.note,
+    path,
+    type: format.mime,
+    bytes: bytes.length,
+    url: siteUrl(sitePath),
+    markdown: `![${alt}](${sitePath})`,
+    githubUrl: result.htmlUrl,
+    commitUrl: result.commitUrl,
+    hint: "Put `markdown` in a draft's body to show the image. It is served by the site after the next Vercel deployment finishes (usually 1-2 minutes).",
+  };
+}
