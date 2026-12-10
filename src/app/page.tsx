@@ -232,7 +232,7 @@ export default function Home() {
         <SectionHeading
           id="usage-h"
           title="AI Token Usage"
-          description={`Combined across Claude Code, Codex, Antigravity and DeepSeek · updated ${formatShort(usage.asOf)}`}
+          description={`Combined across Claude Code, Codex, Antigravity, DeepSeek and Grok · updated ${formatShort(usage.asOf)}`}
         />
         <TokenActivity data={usage} />
       </section>

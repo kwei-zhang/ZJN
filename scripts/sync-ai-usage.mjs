@@ -3,7 +3,7 @@
 //
 //   Codex        → the Codex app-server's `account/usage/read` (server-side daily history for
 //                  the signed-in ChatGPT account). Falls back to local logs via ccusage.
-//   Claude Code, Antigravity, DeepSeek → local agent logs via ccusage.
+//   Claude Code, Antigravity, DeepSeek, Grok → local agent logs via ccusage.
 //
 // Usage: npm run usage:sync [-- --since 2026-01-01]
 //
@@ -18,7 +18,7 @@ import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 
 // Agent ids, in display order.
-const SOURCES = ["claude", "codex", "antigravity", "dsh"];
+const SOURCES = ["claude", "codex", "antigravity", "dsh", "grok"];
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outFile = join(root, "content", "ai-usage.json");

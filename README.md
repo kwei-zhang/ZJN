@@ -23,7 +23,7 @@ Open [http://localhost:3000](http://localhost:3000).
 The homepage's "AI Token Usage" panel reads `content/ai-usage.json`. Refresh it, then commit and push:
 
 - **Codex**: the signed-in account's full daily history, from the Codex app-server (`codex app-server`, method `account/usage/read`). The script finds the Codex CLI bundled with ChatGPT.app, or set `CODEX_BIN`. If it can't reach Codex, it falls back to local logs.
-- **Claude Code, Antigravity, DeepSeek Harness**: local logs, via [ccusage](https://github.com/ryoppippi/ccusage). Claude Code has no CLI or API for daily usage on a subscription plan.
+- **Claude Code, Antigravity, DeepSeek Harness, Grok Build CLI**: local logs, via [ccusage](https://github.com/ryoppippi/ccusage). Claude Code has no CLI or API for daily usage on a subscription plan.
 
 The app-server's sign-in isn't allowed for hosted services, so run this on your own machine, never on Vercel.
 

@@ -10,6 +10,7 @@ export const SOURCE_LABELS: Record<string, string> = {
   codex: "Codex",
   antigravity: "Antigravity",
   dsh: "DeepSeek",
+  grok: "Grok",
 };
 
 export type UsageCell = {
