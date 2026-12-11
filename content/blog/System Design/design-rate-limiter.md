@@ -6,7 +6,6 @@ description: >-
   and a high-level design with middleware, Redis, and rule selection.
 tags:
   - Component Design
-  - Rate Limiter
 ---
 System design notes on designing a rate limiter: the clarifying questions to ask, the functional and non-functional requirements, and a high-level design.
 
