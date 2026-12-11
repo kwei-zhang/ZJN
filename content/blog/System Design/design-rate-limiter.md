@@ -5,7 +5,7 @@ description: >-
   Study notes on designing a rate limiter: clarifying questions, requirements,
   and a high-level design with middleware, Redis, and rule selection.
 tags:
-  - System Design
+  - Component Design
   - Rate Limiter
 ---
 System design notes on designing a rate limiter: the clarifying questions to ask, the functional and non-functional requirements, and a high-level design.
