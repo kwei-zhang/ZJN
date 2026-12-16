@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-15T04:30:09.576Z",
-  "asOf": "2026-12-14",
+  "updatedAt": "2026-12-16T04:30:09.672Z",
+  "asOf": "2026-12-15",
   "timeZone": "America/Toronto",
   "sources": [
     "claude",
@@ -688,10 +688,18 @@
     },
     {
       "date": "2026-12-14",
-      "total": 191460222,
+      "total": 231404865,
       "bySource": {
-        "claude": 189892706,
-        "antigravity": 1567516
+        "claude": 229232029,
+        "antigravity": 2172836
+      }
+    },
+    {
+      "date": "2026-12-15",
+      "total": 141855726,
+      "bySource": {
+        "claude": 139511109,
+        "antigravity": 2344617
       }
     }
   ]
