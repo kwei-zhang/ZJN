@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T04:38:42.620Z",
-  "asOf": "2026-12-16",
+  "updatedAt": "2026-12-18T04:30:08.612Z",
+  "asOf": "2026-12-17",
   "timeZone": "America/Toronto",
   "sources": [
     "claude",
@@ -524,9 +524,9 @@
     },
     {
       "date": "2026-11-24",
-      "total": 41808112,
+      "total": 41242115,
       "bySource": {
-        "claude": 33483879,
+        "claude": 32917882,
         "codex": 8324233
       }
     },
@@ -656,9 +656,9 @@
     },
     {
       "date": "2026-12-10",
-      "total": 110193178,
+      "total": 84961478,
       "bySource": {
-        "claude": 99132144,
+        "claude": 73900444,
         "antigravity": 11061034
       }
     },
@@ -680,9 +680,9 @@
     },
     {
       "date": "2026-12-13",
-      "total": 26038548,
+      "total": 20810940,
       "bySource": {
-        "claude": 25459927,
+        "claude": 20232319,
         "antigravity": 578621
       }
     },
@@ -696,18 +696,26 @@
     },
     {
       "date": "2026-12-15",
-      "total": 168628744,
+      "total": 132612710,
       "bySource": {
-        "claude": 166284127,
+        "claude": 130268093,
         "antigravity": 2344617
       }
     },
     {
       "date": "2026-12-16",
-      "total": 1503132778,
+      "total": 1510429214,
       "bySource": {
-        "claude": 1484092223,
+        "claude": 1491388659,
         "antigravity": 19040555
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "total": 594210556,
+      "bySource": {
+        "claude": 578994833,
+        "antigravity": 15215723
       }
     }
   ]
