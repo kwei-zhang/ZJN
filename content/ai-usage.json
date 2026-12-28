@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T04:46:16.494Z",
-  "asOf": "2026-12-27",
+  "updatedAt": "2026-12-28T06:53:03.703Z",
+  "asOf": "2026-12-28",
   "timeZone": "America/Toronto",
   "sources": [
     "claude",
@@ -791,10 +791,17 @@
     },
     {
       "date": "2026-12-27",
-      "total": 1051805538,
+      "total": 1122781096,
       "bySource": {
         "claude": 22434536,
-        "codex": 1029371002
+        "codex": 1100346560
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "total": 141614777,
+      "bySource": {
+        "codex": 141614777
       }
     }
   ]
