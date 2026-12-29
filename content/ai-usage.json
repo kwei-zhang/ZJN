@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T06:53:03.703Z",
+  "updatedAt": "2026-12-29T04:53:09.563Z",
   "asOf": "2026-12-28",
   "timeZone": "America/Toronto",
   "sources": [
@@ -799,9 +799,10 @@
     },
     {
       "date": "2026-12-28",
-      "total": 141614777,
+      "total": 1468146833,
       "bySource": {
-        "codex": 141614777
+        "claude": 17486207,
+        "codex": 1450660626
       }
     }
   ]
