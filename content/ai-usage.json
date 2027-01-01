@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-29T04:53:09.563Z",
-  "asOf": "2026-12-28",
-  "timeZone": "America/Toronto",
+  "updatedAt": "2027-01-01T04:54:48.521Z",
+  "asOf": "2027-01-01",
+  "timeZone": "Asia/Shanghai",
   "sources": [
     "claude",
     "codex",
@@ -131,9 +131,9 @@
     },
     {
       "date": "2026-09-23",
-      "total": 2325136,
+      "total": 87718,
       "bySource": {
-        "codex": 2325136
+        "codex": 87718
       }
     },
     {
@@ -141,6 +141,13 @@
       "total": 1116293,
       "bySource": {
         "codex": 1116293
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "total": 14864,
+      "bySource": {
+        "codex": 14864
       }
     },
     {
@@ -159,16 +166,16 @@
     },
     {
       "date": "2026-10-02",
-      "total": 2050192,
+      "total": 33374,
       "bySource": {
-        "codex": 2050192
+        "codex": 33374
       }
     },
     {
       "date": "2026-10-03",
-      "total": 2071324,
+      "total": 36974,
       "bySource": {
-        "codex": 2071324
+        "codex": 36974
       }
     },
     {
@@ -194,9 +201,9 @@
     },
     {
       "date": "2026-10-09",
-      "total": 14727430,
+      "total": 1465801,
       "bySource": {
-        "codex": 14727430
+        "codex": 1465801
       }
     },
     {
@@ -215,30 +222,30 @@
     },
     {
       "date": "2026-10-12",
-      "total": 4585422,
+      "total": 299164,
       "bySource": {
-        "codex": 4585422
+        "codex": 299164
       }
     },
     {
       "date": "2026-10-13",
-      "total": 67706708,
+      "total": 40598,
       "bySource": {
-        "codex": 67706708
+        "codex": 40598
       }
     },
     {
       "date": "2026-10-14",
-      "total": 59502754,
+      "total": 74159816,
       "bySource": {
-        "codex": 59502754
+        "codex": 74159816
       }
     },
     {
       "date": "2026-10-15",
-      "total": 15353612,
+      "total": 6310055,
       "bySource": {
-        "codex": 15353612
+        "codex": 6310055
       }
     },
     {
@@ -250,185 +257,186 @@
     },
     {
       "date": "2026-10-17",
-      "total": 4905958,
+      "total": 804465,
       "bySource": {
-        "codex": 4905958
+        "codex": 804465
       }
     },
     {
       "date": "2026-10-18",
-      "total": 3143400,
+      "total": 187779,
       "bySource": {
-        "codex": 3143400
+        "codex": 187779
       }
     },
     {
       "date": "2026-10-19",
-      "total": 27219695,
+      "total": 200472,
       "bySource": {
-        "codex": 27219695
+        "codex": 200472
       }
     },
     {
       "date": "2026-10-20",
-      "total": 25453848,
+      "total": 3649781,
       "bySource": {
-        "codex": 25444731,
+        "codex": 3640664,
         "dsh": 9117
       }
     },
     {
       "date": "2026-10-21",
-      "total": 12200104,
+      "total": 5763784,
       "bySource": {
-        "codex": 12200104
+        "codex": 5754667,
+        "dsh": 9117
       }
     },
     {
       "date": "2026-10-22",
-      "total": 24148899,
+      "total": 286636,
       "bySource": {
-        "codex": 24148899
+        "codex": 286636
       }
     },
     {
       "date": "2026-10-23",
-      "total": 128085512,
+      "total": 10905689,
       "bySource": {
-        "codex": 128085512
+        "codex": 10905689
       }
     },
     {
       "date": "2026-10-24",
-      "total": 15927306,
+      "total": 121527708,
       "bySource": {
-        "codex": 15927306
+        "codex": 121527708
       }
     },
     {
       "date": "2026-10-25",
-      "total": 119605841,
+      "total": 53708650,
       "bySource": {
-        "codex": 119605841
+        "codex": 53708650
       }
     },
     {
       "date": "2026-10-26",
-      "total": 3051489,
+      "total": 60213542,
       "bySource": {
-        "codex": 3051489
+        "codex": 60213542
       }
     },
     {
       "date": "2026-10-27",
-      "total": 87081261,
+      "total": 104814690,
       "bySource": {
-        "codex": 87081261
+        "codex": 104814690
       }
     },
     {
       "date": "2026-10-28",
-      "total": 48268886,
+      "total": 19265045,
       "bySource": {
-        "codex": 48268886
+        "codex": 19265045
       }
     },
     {
       "date": "2026-10-29",
-      "total": 36027135,
+      "total": 31612332,
       "bySource": {
-        "codex": 36027135
+        "codex": 31612332
       }
     },
     {
       "date": "2026-10-30",
-      "total": 59535769,
+      "total": 64974124,
       "bySource": {
-        "codex": 59535769
+        "codex": 64974124
       }
     },
     {
       "date": "2026-10-31",
-      "total": 15313162,
+      "total": 10151188,
       "bySource": {
-        "codex": 15313162
+        "codex": 10151188
       }
     },
     {
       "date": "2026-11-01",
-      "total": 15755779,
+      "total": 6021664,
       "bySource": {
-        "codex": 15755779
+        "codex": 6021664
       }
     },
     {
       "date": "2026-11-02",
-      "total": 11425878,
+      "total": 5942680,
       "bySource": {
-        "codex": 11425878
+        "codex": 5942680
       }
     },
     {
       "date": "2026-11-03",
-      "total": 54641977,
+      "total": 69657245,
       "bySource": {
-        "codex": 54641977
+        "codex": 69657245
       }
     },
     {
       "date": "2026-11-04",
-      "total": 5653143,
+      "total": 3331085,
       "bySource": {
-        "codex": 5653143
+        "codex": 3331085
       }
     },
     {
       "date": "2026-11-05",
-      "total": 8073504,
+      "total": 1938640,
       "bySource": {
-        "codex": 8073504
+        "codex": 1938640
       }
     },
     {
       "date": "2026-11-06",
-      "total": 28320986,
+      "total": 9800948,
       "bySource": {
-        "codex": 28320986
+        "codex": 9800948
       }
     },
     {
       "date": "2026-11-07",
-      "total": 144644207,
+      "total": 150170009,
       "bySource": {
-        "codex": 144644207
+        "codex": 150170009
       }
     },
     {
       "date": "2026-11-08",
-      "total": 52074759,
+      "total": 71114422,
       "bySource": {
-        "codex": 52074759
+        "codex": 71114422
       }
     },
     {
       "date": "2026-11-09",
-      "total": 11009639,
+      "total": 12889530,
       "bySource": {
-        "codex": 11009639
+        "codex": 12889530
       }
     },
     {
       "date": "2026-11-10",
-      "total": 24442378,
+      "total": 18687426,
       "bySource": {
-        "codex": 24442378
+        "codex": 18687426
       }
     },
     {
       "date": "2026-11-11",
-      "total": 28130014,
+      "total": 6084944,
       "bySource": {
-        "codex": 28130014
+        "codex": 6084944
       }
     },
     {
@@ -469,16 +477,17 @@
     },
     {
       "date": "2026-11-17",
-      "total": 84863846,
+      "total": 71253312,
       "bySource": {
-        "claude": 21477517,
+        "claude": 7866983,
         "codex": 63386329
       }
     },
     {
       "date": "2026-11-18",
-      "total": 27233089,
+      "total": 48710606,
       "bySource": {
+        "claude": 21477517,
         "codex": 27233089
       }
     },
@@ -508,18 +517,18 @@
     },
     {
       "date": "2026-11-22",
-      "total": 67705573,
+      "total": 39630249,
       "bySource": {
-        "claude": 33698083,
+        "claude": 5622759,
         "codex": 34007490
       }
     },
     {
       "date": "2026-11-23",
-      "total": 25229692,
+      "total": 47045234,
       "bySource": {
-        "claude": 13114617,
-        "codex": 12115075
+        "claude": 46812700,
+        "codex": 232534
       }
     },
     {
@@ -532,98 +541,98 @@
     },
     {
       "date": "2026-11-25",
-      "total": 80196771,
+      "total": 60333908,
       "bySource": {
-        "claude": 52602435,
+        "claude": 32739572,
         "codex": 27594336
       }
     },
     {
       "date": "2026-11-26",
-      "total": 9991463,
+      "total": 57530443,
       "bySource": {
-        "claude": 5063455,
+        "claude": 52602435,
         "codex": 4928008
       }
     },
     {
       "date": "2026-11-27",
-      "total": 47205597,
+      "total": 37476473,
       "bySource": {
-        "claude": 34001627,
+        "claude": 24272503,
         "codex": 13203970
       }
     },
     {
       "date": "2026-11-28",
-      "total": 28107546,
+      "total": 34488031,
       "bySource": {
-        "claude": 8412094,
+        "claude": 14792579,
         "codex": 19695452
       }
     },
     {
       "date": "2026-11-29",
-      "total": 24955784,
+      "total": 31890134,
       "bySource": {
-        "claude": 1477744,
+        "claude": 8412094,
         "codex": 23478040
       }
     },
     {
       "date": "2026-11-30",
-      "total": 133237592,
+      "total": 14654717,
       "bySource": {
-        "claude": 120060619,
+        "claude": 1477744,
         "codex": 10769810,
         "antigravity": 2407163
       }
     },
     {
       "date": "2026-12-01",
-      "total": 13882216,
+      "total": 126376324,
       "bySource": {
-        "claude": 7566511,
+        "claude": 120060619,
         "codex": 6315705
       }
     },
     {
       "date": "2026-12-02",
-      "total": 202899392,
+      "total": 101428209,
       "bySource": {
-        "claude": 184368934,
+        "claude": 82897751,
         "codex": 18530458
       }
     },
     {
       "date": "2026-12-03",
-      "total": 28713222,
+      "total": 120445639,
       "bySource": {
-        "claude": 19874221,
+        "claude": 111606638,
         "codex": 8839001
       }
     },
     {
       "date": "2026-12-04",
-      "total": 23208471,
+      "total": 23682116,
       "bySource": {
-        "claude": 16831632,
+        "claude": 17305277,
         "codex": 6376839
       }
     },
     {
       "date": "2026-12-05",
-      "total": 40391617,
+      "total": 48812367,
       "bySource": {
-        "claude": 35308508,
+        "claude": 43729258,
         "codex": 5083109
       }
     },
     {
       "date": "2026-12-06",
-      "total": 26680649,
+      "total": 35091531,
       "bySource": {
-        "claude": 2183259,
+        "claude": 10594141,
         "codex": 24497390
       }
     },
@@ -638,171 +647,195 @@
     },
     {
       "date": "2026-12-08",
-      "total": 112762113,
+      "total": 103734070,
       "bySource": {
-        "claude": 50864318,
+        "claude": 42253797,
         "codex": 60906941,
-        "antigravity": 990854
+        "antigravity": 573332
       }
     },
     {
       "date": "2026-12-09",
-      "total": 43125424,
+      "total": 59284910,
       "bySource": {
-        "claude": 38147148,
+        "claude": 54531214,
         "codex": 3762842,
-        "antigravity": 1215434
+        "antigravity": 990854
       }
     },
     {
       "date": "2026-12-10",
-      "total": 29411955,
+      "total": 35695686,
       "bySource": {
-        "claude": 18350921,
-        "antigravity": 11061034
+        "claude": 34480252,
+        "antigravity": 1215434
       }
     },
     {
       "date": "2026-12-11",
-      "total": 937461,
+      "total": 29762945,
       "bySource": {
-        "claude": 91164,
-        "antigravity": 846297
+        "claude": 18442085,
+        "antigravity": 11320860
       }
     },
     {
       "date": "2026-12-12",
-      "total": 5303499,
+      "total": 5647372,
       "bySource": {
         "claude": 5060901,
-        "antigravity": 242598
+        "antigravity": 586471
       }
     },
     {
       "date": "2026-12-13",
-      "total": 20810940,
+      "total": 20474917,
       "bySource": {
         "claude": 20232319,
-        "antigravity": 578621
+        "antigravity": 242598
       }
     },
     {
       "date": "2026-12-14",
-      "total": 217356120,
+      "total": 39312156,
       "bySource": {
-        "claude": 215183284,
-        "antigravity": 2172836
+        "claude": 38733535,
+        "antigravity": 578621
       }
     },
     {
       "date": "2026-12-15",
-      "total": 132612710,
+      "total": 251358286,
       "bySource": {
-        "claude": 130268093,
-        "antigravity": 2344617
+        "claude": 246840833,
+        "antigravity": 4517453
       }
     },
     {
       "date": "2026-12-16",
-      "total": 1510429214,
+      "total": 722202012,
       "bySource": {
-        "claude": 1491388659,
-        "antigravity": 19040555
+        "claude": 718653960,
+        "antigravity": 3548052
       }
     },
     {
       "date": "2026-12-17",
-      "total": 679866788,
+      "total": 1238925261,
       "bySource": {
-        "claude": 578994833,
+        "claude": 1123035539,
         "codex": 85656232,
-        "antigravity": 15215723
+        "antigravity": 30233490
       }
     },
     {
       "date": "2026-12-18",
-      "total": 329718544,
+      "total": 335500703,
       "bySource": {
-        "codex": 329718544
+        "claude": 308803321,
+        "codex": 26222646,
+        "antigravity": 474736
       }
     },
     {
       "date": "2026-12-19",
-      "total": 1025978273,
+      "total": 259320250,
       "bySource": {
         "claude": 1122287,
-        "codex": 1024855986
+        "codex": 258197963
       }
     },
     {
       "date": "2026-12-20",
-      "total": 1610162626,
+      "total": 763221501,
       "bySource": {
-        "claude": 105648226,
-        "codex": 1504514400
+        "claude": 1122287,
+        "codex": 762099214
       }
     },
     {
       "date": "2026-12-21",
-      "total": 2051778419,
+      "total": 1005823275,
       "bySource": {
-        "claude": 1315613753,
+        "claude": 269658609,
         "codex": 736164666
       }
     },
     {
       "date": "2026-12-22",
-      "total": 2213655958,
+      "total": 1595777777,
       "bySource": {
-        "claude": 859420006,
-        "codex": 1354235952
+        "claude": 1590663370,
+        "codex": 5114407
       }
     },
     {
       "date": "2026-12-23",
-      "total": 350320820,
+      "total": 723298107,
       "bySource": {
-        "claude": 350320820
+        "claude": 723298107
       }
     },
     {
       "date": "2026-12-24",
-      "total": 177317439,
+      "total": 90662786,
       "bySource": {
-        "claude": 152014919,
-        "codex": 25302520
+        "claude": 83984802,
+        "codex": 6677984
       }
     },
     {
       "date": "2026-12-25",
-      "total": 343831197,
+      "total": 117204126,
       "bySource": {
-        "claude": 342039907,
+        "claude": 115412836,
         "codex": 1791290
       }
     },
     {
       "date": "2026-12-26",
-      "total": 1364351299,
+      "total": 480958949,
       "bySource": {
-        "claude": 191182572,
-        "codex": 1173168727
+        "claude": 478487006,
+        "codex": 2471943
       }
     },
     {
       "date": "2026-12-27",
-      "total": 1122781096,
+      "total": 1155082033,
       "bySource": {
-        "claude": 22434536,
+        "claude": 54735473,
         "codex": 1100346560
       }
     },
     {
       "date": "2026-12-28",
-      "total": 1468146833,
+      "total": 1473095162,
+      "bySource": {
+        "claude": 22434536,
+        "codex": 1450660626
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "total": 17942217,
       "bySource": {
         "claude": 17486207,
-        "codex": 1450660626
+        "codex": 456010
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "total": 2712672,
+      "bySource": {
+        "codex": 2712672
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "total": 828118,
+      "bySource": {
+        "codex": 828118
       }
     }
   ]
